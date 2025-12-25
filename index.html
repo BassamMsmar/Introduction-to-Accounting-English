@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Accounting Essentials | أساسيات المحاسبة</title>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=Inter:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar" id="sidebar">
+            <div class="logo-area">
+                <div class="logo-icon">📊</div>
+                <h1>Accounting<br>Essentials</h1>
+            </div>
+
+            <div class="progress-widget">
+                <div class="progress-header">
+                    <span>Course Progress</span>
+                    <span id="overall-progress-text">0%</span>
+                </div>
+                <div class="progress-track">
+                    <div class="progress-fill" id="overall-progress-bar" style="width: 0%"></div>
+                </div>
+            </div>
+
+            <nav class="units-nav" id="units-nav">
+                <!-- Units will be generated here -->
+            </nav>
+
+            <div class="sidebar-footer">
+                <button id="theme-toggle" class="theme-btn">
+                    <span class="icon">🌙</span> Dark Mode
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- Mobile Menu Toggle -->
+            <button class="mobile-menu-btn" id="mobile-menu-btn">☰</button>
+
+            <!-- Unit Header -->
+            <header class="unit-header" id="unit-header">
+                <div class="breadcrumb">Unit <span id="current-unit-num">1</span></div>
+                <h2 id="current-unit-title">Accounting Introduction</h2>
+                <div class="unit-controls">
+                </div>
+            </header>
+
+            <!-- Tabs Navigation -->
+            <div class="tabs-nav">
+                <button class="tab-btn active" data-tab="content">
+                    <span class="icon">📖</span> Study Content
+                </button>
+                <button class="tab-btn" data-tab="summary">
+                    <span class="icon">📝</span> Summary
+                </button>
+                <button class="tab-btn" data-tab="terms">
+                    <span class="icon">🔑</span> Key Terms
+                </button>
+                <button class="tab-btn" data-tab="quiz">
+                    <span class="icon">❓</span> Quiz
+                </button>
+            </div>
+
+            <!-- Tab Content Panels -->
+            <div class="content-body" id="content-body">
+
+                <!-- Study Content Tab -->
+                <section class="tab-panel active" id="tab-content">
+                    <div class="prose" id="unit-content-render">
+                        <!-- Content rendered here -->
+                    </div>
+                </section>
+
+                <!-- Summary Tab -->
+                <section class="tab-panel" id="tab-summary">
+                    <div class="summary-container" id="unit-summary-render">
+                        <!-- Summary rendered here -->
+                    </div>
+                </section>
+
+                <!-- Key Terms Tab -->
+                <section class="tab-panel" id="tab-terms">
+                    <div class="terms-search">
+                        <input type="text" id="term-search-input" placeholder="Search terms... / ابحث عن مصطلح">
+                    </div>
+                    <div class="terms-grid" id="unit-terms-render">
+                        <!-- Key Terms rendered here -->
+                    </div>
+                </section>
+
+                <!-- Quiz Tab -->
+                <section class="tab-panel" id="tab-quiz">
+                    <div class="quiz-container" id="unit-quiz-render">
+                        <!-- Quiz rendered here -->
+                    </div>
+                    <div class="quiz-results hidden" id="quiz-results">
+                        <h3>Quiz Results</h3>
+                        <div class="score-circle">
+                            <span id="score-val">0</span>%
+                        </div>
+                        <p id="score-msg">Good job!</p>
+                        <button class="btn btn-primary" id="retry-quiz-btn">Retry Quiz</button>
+                    </div>
+                </section>
+
+            </div>
+
+            <!-- Footer Actions -->
+            <footer class="unit-footer">
+                <button class="btn btn-outline" id="prev-unit-btn" disabled>Previous Unit</button>
+                <button class="btn btn-success" id="mark-complete-btn">Mark as Completed ✔</button>
+                <button class="btn btn-primary" id="next-unit-btn">Next Unit</button>
+            </footer>
+        </main>
+    </div>
+
+    <!-- Selection Popup -->
+    <div id="selection-popup" class="selection-popup hidden">
+        <button id="btn-speak" class="icon-btn" title="Speak / Pronounce">
+            🔊 Speak
+        </button>
+        <div class="divider"></div>
+        <button id="btn-translate" class="icon-btn" title="Translate to Arabic">
+            🌐 Translate
+        </button>
+    </div>
+
+    <!-- Scripts -->
+    <script src="data.js"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>
