@@ -22,7 +22,9 @@
         <!-- Sidebar Navigation -->
         <aside class="sidebar" id="sidebar">
             <div class="logo-area">
-                <div class="logo-icon">📊</div>
+                <button class="sidebar-toggle" id="sidebar-toggle" title="Toggle Sidebar">
+                    <span class="toggle-icon">☰</span>
+                </button>
                 <h1>Accounting<br>Essentials</h1>
             </div>
 
@@ -42,7 +44,7 @@
 
             <div class="sidebar-footer">
                 <button id="theme-toggle" class="theme-btn">
-                    <span class="icon">🌙</span> Dark Mode
+                    <span class="icon">🌙</span>
                 </button>
             </div>
         </aside>
@@ -54,8 +56,11 @@
 
             <!-- Unit Header -->
             <header class="unit-header" id="unit-header">
-                <div class="breadcrumb">Unit <span id="current-unit-num">1</span></div>
-                <h2 id="current-unit-title">Accounting Introduction</h2>
+                <div>
+                    <div class="breadcrumb">Unit <span id="current-unit-num">1</span> - <span
+                            id="current-unit-breadcrumb">Accounting Introduction</span></div>
+                    <h2 id="current-unit-title">Accounting Introduction</h2>
+                </div>
                 <div class="unit-controls">
                 </div>
             </header>

@@ -70,8 +70,10 @@ function renderSidebar() {
 
         item.innerHTML = `
             <div>
-                <span style="font-size:0.8em; opacity:0.7;">Unit ${unit.id}</span>
-                <div style="font-weight:500;">${checkMark}${displayTitle}</div>
+                <span class="unit-number">${unit.id} </span>
+            </div>
+            <div>
+                <span class="unit-title">${checkMark}${displayTitle}</span>
             </div>
         `;
 
@@ -100,6 +102,12 @@ function loadUnit(id) {
     // Update Header
     elements.unitHeader.num.innerText = unit.id;
     elements.unitHeader.title.innerText = unit.title;
+
+    // Update breadcrumb with unit name
+    const breadcrumbTitle = document.getElementById('current-unit-breadcrumb');
+    if (breadcrumbTitle) {
+        breadcrumbTitle.innerText = unit.title;
+    }
 
     // Render Content Tabs
     renderContent(unit);
@@ -263,18 +271,32 @@ window.checkQuiz = function () {
 }
 
 // Interactions
+// Interactions
 function switchTab(tabName) {
     state.currentTab = tabName;
 
+    // Update tab buttons
     elements.tabs.forEach(btn => {
-        if (btn.dataset.tab === tabName) btn.classList.add('active');
-        else btn.classList.remove('active');
+        if (btn.dataset.tab === tabName) {
+            btn.classList.add('active');
+        } else {
+            btn.classList.remove('active');
+        }
     });
 
-    Object.keys(elements.panels).forEach(key => {
-        const panel = document.getElementById(`tab-${key}`);
-        if (key === tabName) panel.classList.add('active');
-        else panel.classList.remove('active');
+    // Update tab panels - show the selected one, hide others
+    const allPanels = document.querySelectorAll('.tab-panel');
+    allPanels.forEach(panel => {
+        const panelId = panel.id;
+        const panelName = panelId.replace('tab-', '');
+
+        if (panelName === tabName) {
+            panel.classList.add('active');
+            panel.style.display = 'block';
+        } else {
+            panel.classList.remove('active');
+            panel.style.display = 'none';
+        }
     });
 }
 
@@ -285,10 +307,10 @@ function toggleSidebar() {
 function applyTheme() {
     if (state.darkMode) {
         document.body.setAttribute('data-theme', 'dark');
-        elements.themeToggle.innerHTML = '<span class="icon">☀️</span> Light Mode';
+        elements.themeToggle.innerHTML = '<span class="icon">☀️</span>';
     } else {
         document.body.removeAttribute('data-theme');
-        elements.themeToggle.innerHTML = '<span class="icon">🌙</span> Dark Mode';
+        elements.themeToggle.innerHTML = '<span class="icon">🌙</span>';
     }
 }
 
@@ -318,16 +340,21 @@ function saveProgress() {
 function setupEventListeners() {
     elements.mobileMenuBtn.onclick = toggleSidebar;
 
+    // Sidebar toggle for desktop
+    const sidebarToggle = document.getElementById('sidebar-toggle');
+    if (sidebarToggle) {
+        sidebarToggle.onclick = () => {
+            elements.sidebar.classList.toggle('collapsed');
+        };
+    }
+
     elements.themeToggle.onclick = () => {
         state.darkMode = !state.darkMode;
         localStorage.setItem('darkMode', state.darkMode);
         applyTheme();
     };
 
-    elements.langToggle.onclick = () => {
-        document.body.classList.toggle('rtl');
-    };
-
+    // Set up tab click handlers
     elements.tabs.forEach(btn => {
         btn.onclick = () => switchTab(btn.dataset.tab);
     });
